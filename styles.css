@@ -3568,3 +3568,6 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
   .sol-forge .fg-note { animation: none; opacity: 1; transform: scale(1.4); }
   .sol-dots i { animation: none; opacity: .7; }
 }
+
+/* v108 : mention du dépôt e-Soleau sous le copyright de l'accueil */
+.hub-depot { margin-top: 2px; font-size: 9.5px; letter-spacing: .01em; color: rgba(240, 217, 160, .55); }
