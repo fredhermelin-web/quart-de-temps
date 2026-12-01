@@ -1954,7 +1954,7 @@
     later(3200, () => finish(false));                                   // filet de sécurité
   })();
   // Tempo gravé sur le disque pendant le jeu
-  function renderMini() { const e = $('discTempoTxt'); if (e) e.textContent = metro.bpm + ' BPM'; }
+  function renderMini() { const e = $('discTempoTxt'); if (e) e.textContent = metro.bpm + ' BPM'; const l = $('bpmLive'); if (l) l.textContent = metro.bpm + ' BPM'; }
   // Pendant la marche, toucher ±1 / ±5 rallume le chiffre le temps de le lire
   let peekTimer = 0;
   function peekTempo() {
