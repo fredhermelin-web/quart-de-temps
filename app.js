@@ -1960,8 +1960,9 @@
   function peekTempo() {
     if (!metro.running) return;
     tempoWinEl.classList.add('peek');
+    metroEl.classList.add('peeking');                       // le tempo jaune s'efface tant que le chiffre central est rallumé
     clearTimeout(peekTimer);
-    peekTimer = setTimeout(() => tempoWinEl.classList.remove('peek'), 1600);
+    peekTimer = setTimeout(() => { tempoWinEl.classList.remove('peek'); metroEl.classList.remove('peeking'); }, 1600);
   }
   function placeRecord() {
     const m = metroEl.getBoundingClientRect(), t = tempoWinEl.getBoundingClientRect();
@@ -3010,6 +3011,7 @@
       D.id = e.pointerId; D.x = e.clientX; D.t = e.timeStamp; D.acc = 0; D.sx = e.clientX; D.t0 = e.timeStamp; D.moved = false;
       try { hit.setPointerCapture(e.pointerId); } catch (err) { /* ignoré */ }
       wasRef = metro.bpm === REF_BPM; UIF.drag = true;
+      metroEl.classList.add('adjusting');
       protGeo();
       if (PR) PR.root.classList.add('on');
       place(posAt(e.clientX));
@@ -3023,6 +3025,7 @@
     const end = (e) => {
       if (e.pointerId !== D.id) return;
       D.id = null; dragPos = null; UIF.drag = false; schedulePaint();
+      metroEl.classList.remove('adjusting');
       if (PR) PR.root.classList.remove('on');
       // simple tape sur le repère du milieu : retour au tempo de départ
       const r = inp.getBoundingClientRect();
@@ -3037,6 +3040,7 @@
   const TW = { id: null, x0: 0, y0: 0, moved: false, long: false, timer: 0 };
   function startEditBpm() {
     tw.classList.add('editing');
+    metroEl.classList.add('typing');
     mb.readOnly = false;
     mb.focus();
     mb.select();
@@ -3091,7 +3095,7 @@
     }
   });
   mb.addEventListener('change', commitMetroInput);
-  mb.addEventListener('blur', () => { commitMetroInput(); mb.readOnly = true; tw.classList.remove('editing'); });
+  mb.addEventListener('blur', () => { commitMetroInput(); mb.readOnly = true; tw.classList.remove('editing'); metroEl.classList.remove('typing'); });
   mb.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !mb.readOnly) mb.blur(); });
   document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => setSub(+b.dataset.sub)));
   $('mToggle').addEventListener('click', toggleMetro);

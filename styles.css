@@ -3577,3 +3577,5 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 .mctl .go .bpm-live { position: absolute; bottom: calc(100% + 13px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 17px/1 var(--f-num); letter-spacing: .14em; color: #FFE9BA; text-shadow: 0 0 8px rgba(255, 196, 110, .45), 0 1px 3px rgba(8, 10, 30, .9); opacity: 0; transition: opacity .5s ease .3s; pointer-events: none; }
 .metro.running .mctl .go .bpm-live { opacity: 1; }
 .metro[data-rpm="45"] .mctl .go .bpm-live { color: #FFD9A8; }
+/* v110 : pendant un réglage (réglette, ±1 / ±5, TAP, saisie), le tempo jaune s'efface : le chiffre central suffit */
+.metro.running.peeking .mctl .go .bpm-live, .metro.running.adjusting .mctl .go .bpm-live, .metro.running.typing .mctl .go .bpm-live { opacity: 0; transition: none; }
