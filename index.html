@@ -18,7 +18,6 @@
 </head>
 <body data-zone="normal" data-view="hub">
 <!--APP-START-->
-<script>try{if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('intro')}catch(e){}</script>
 <div class="app" id="app">
   <!-- Tourbillon de poussière d'or : calque fixe au-dessus de tout, il peut déborder du cadre ; ne capte aucun toucher -->
   <canvas class="dust" id="dust" aria-hidden="true"></canvas>
@@ -533,6 +532,14 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
   </button>
   <div class="ib-title">Installer <b>Quart de temps</b> sur le téléphone</div>
+  <div class="ib-app">
+    <p class="ib-app-t">Tu es dans une autre application (message, mail, réseau social).</p>
+    <ol class="ib-ios ib-ios-app">
+      <li><span class="ib-n">1</span><span class="ib-t">Toucher <b>⋯</b> ou l'icône <b>boussole</b></span></li>
+      <li><span class="ib-n">2</span><span class="ib-t">Choisir <b>Ouvrir dans Safari</b></span></li>
+      <li><span class="ib-n">3</span><span class="ib-t">Là, suivre les étapes qui s'affichent</span></li>
+    </ol>
+  </div>
   <div class="ib-std">
     <p class="ib-sub">Un accès direct sur l'écran d'accueil, même sans Internet.</p>
     <button type="button" id="installBtn" class="install-go">
@@ -541,11 +548,12 @@
     </button>
   </div>
   <ol class="ib-ios">
-    <li><span class="ib-n">1</span><span class="ib-t">Toucher le bouton <b>Partager</b></span><svg class="ib-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-4 4m4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg></li>
+    <li><span class="ib-n">1</span><span class="ib-t">Dans <b>Safari</b>, toucher le bouton <b>Partager</b></span><svg class="ib-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0-12-4 4m4-4 4 4"/><path d="M7 10H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/></svg></li>
     <li><span class="ib-n">2</span><span class="ib-t">Choisir <b>Sur l'écran d'accueil</b></span><svg class="ib-ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg></li>
     <li><span class="ib-n">3</span><span class="ib-t">Toucher <b>Ajouter</b></span><svg class="ib-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></li>
   </ol>
-  <p class="ib-hint">Si le bouton Partager n'est pas visible : menu <b>⋯</b>, puis Partager.</p>
+  <p class="ib-hint">Le bouton Partager est en bas de l'écran, dans la barre de Safari. S'il n'est pas visible : touche <b>⋯</b>, puis Partager.</p>
+  <svg class="ib-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 7 7 7-7"/><path d="m5 14 7 7 7-7"/></svg>
   <p class="ib-by"><span>Cette application vous est proposée par</span><em>Frédéric Hermelin</em></p>
 </div>
 

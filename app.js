@@ -1242,11 +1242,13 @@
   installSheet.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) closeInstallSheet(); });
   /* Bandeau d'accueil : à chaque ouverture tant que l'appli n'est pas installée (la croix ne le ferme que pour cette visite) */
   if (!isStandalone()) {
-    pill.dataset.os = isIOS ? 'ios' : 'std';
+    // iPhone : navigateur intégré à une autre appli (message, mail, réseau social) → on invite d'abord à ouvrir dans Safari
+    const iosInApp = isIOS && (/FBAN|FBAV|FB_IAB|Instagram|Line\/|Twitter|MicroMessenger|Snapchat|TikTok|LinkedInApp|GSA\//.test(UA) || !/Safari|CriOS|FxiOS|EdgiOS|OPiOS/.test(UA));
+    pill.dataset.os = isIOS ? (iosInApp ? 'ios-app' : 'ios') : 'std';
     setTimeout(() => {
       if (isStandalone() || store.get('installed', false)) return;
       showPill();
-    }, 3800);
+    }, 1500);
   }
   // Android/Chrome : appli déjà installée sur l'appareil ? On masque tout.
   if (!isStandalone() && navigator.getInstalledRelatedApps) {

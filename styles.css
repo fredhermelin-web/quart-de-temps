@@ -3579,3 +3579,13 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 .metro[data-rpm="45"] .mctl .go .bpm-live { color: #FFD9A8; }
 /* v110 : pendant un réglage (réglette, ±1 / ±5, TAP, saisie), le tempo jaune s'efface : le chiffre central suffit */
 .metro.running.peeking .mctl .go .bpm-live, .metro.running.adjusting .mctl .go .bpm-live, .metro.running.typing .mctl .go .bpm-live { opacity: 0; transition: none; }
+
+/* v111 : bandeau d'installation iPhone plus clair (Safari, flèche vers la barre, navigateur intégré) */
+.install-bar .ib-app, .install-bar .ib-arrow { display: none; }
+.install-bar[data-os="ios"] .ib-arrow { display: block; width: 26px; height: 26px; margin: 4px auto 0; fill: none; stroke: #F0D08A; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: ibArrow 1.4s ease-in-out infinite; }
+@keyframes ibArrow { 0%, 100% { transform: translateY(-3px); opacity: .55; } 50% { transform: translateY(4px); opacity: 1; } }
+.install-bar[data-os="ios-app"] .ib-app { display: block; }
+.install-bar[data-os="ios-app"] .ib-std { display: none; }
+.install-bar[data-os="ios-app"] .ib-ios:not(.ib-ios-app), .install-bar[data-os="ios-app"] .ib-hint { display: none; }
+.ib-app-t { margin: 8px 0 0; font: 600 14px/1.35 var(--f-ui); color: #FFE3B0; }
+@media (prefers-reduced-motion: reduce) { .install-bar[data-os="ios"] .ib-arrow { animation: none; } }
