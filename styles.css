@@ -1641,7 +1641,6 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
 .metro[data-rpm="45"] .go-ic { background: radial-gradient(circle at 40% 30%, #FFE6C4 0%, var(--light) 45%, var(--light-deep) 100%); color: #2A1406; box-shadow: 0 0 0 1px rgba(255, 255, 255, .2), 0 0 12px rgba(255, 170, 80, .4); }
 .metro[data-rpm="45"] .bpm-input { background-image: linear-gradient(180deg, #FFFFFF 10%, #FFD9A0 100%); }
 .metro[data-rpm="45"].running .bpm-input { filter: drop-shadow(0 0 10px rgba(255, 170, 80, .5)); }
-.metro[data-rpm="45"] .tempo-win.dragging::before { filter: drop-shadow(0 0 6px rgba(255, 170, 80, .7)); }
 
 .beats-hint { margin: -4px 0 0; height: 16px; }  /* simple espace : garde le disque à sa place */
 
@@ -1694,18 +1693,18 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
   margin: -320px 0 0 -320px;
   z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle, transparent 0 70px, #000 76px, #000 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
-  mask-image: radial-gradient(circle, transparent 0 70px, #000 76px, #000 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
+  -webkit-mask-image: radial-gradient(circle, #000 0 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
+  mask-image: radial-gradient(circle, #000 0 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
 }
 .record-disc, .record-sheen { position: absolute; inset: 0; border-radius: 50%; }
 .record-disc {
   background:
-    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 2.6px, rgba(255, 255, 255, .1) 2.6px 3.4px),
-    radial-gradient(circle, rgba(255, 255, 255, 0) 0 118px, rgba(255, 255, 255, .09) 119px 121px, rgba(255, 255, 255, 0) 122px),
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 2.6px, rgba(255, 255, 255, .15) 2.6px 3.4px),
+    radial-gradient(circle, rgba(255, 255, 255, 0) 0 118px, rgba(255, 255, 255, .14) 119px 121px, rgba(255, 255, 255, 0) 122px),
     conic-gradient(from 0deg,
-      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .09) 30deg, rgba(255, 255, 255, 0) 60deg,
-      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .065) 210deg, rgba(255, 255, 255, 0) 240deg),
-    radial-gradient(circle, rgba(6, 8, 22, .64) 0, rgba(6, 8, 22, .42) 60%, rgba(6, 8, 22, 0) 72%);
+      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .15) 30deg, rgba(255, 255, 255, 0) 60deg,
+      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .11) 210deg, rgba(255, 255, 255, 0) 240deg),
+    radial-gradient(circle, rgba(7, 7, 12, .96) 0, rgba(7, 7, 12, .9) 43%, rgba(7, 7, 12, 0) 72%);
   will-change: transform;
 }
 /* Lumière de scène fixe posée sur le disque : couchant d'un côté, bleu de l'autre */
@@ -1755,53 +1754,33 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
   box-shadow: 0 4px 10px rgba(0, 0, 0, .6), inset 0 1px 1px rgba(255, 255, 255, .6);
 }
 
-/* L'étiquette du disque : la fenêtre Tempo, ronde, cerclée de métal */
+/* L'étiquette du disque : la fenêtre Tempo, petite pastille dorée.
+   Les marges de 22 px gardent le centre du disque à la même hauteur qu'avec l'ancienne fenêtre de 136 px. */
 .tempo-win {
-  width: 136px;
-  height: 136px;
+  width: 92px;
+  height: 92px;
+  margin: 22px 0;
   border-radius: 50%;
-  padding: 0 6px;
+  border: 1.5px solid #F3D27A;
+  padding: 0 4px;
   justify-content: center;
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 0 9px, rgba(255, 255, 255, .06) 9.5px 10px, rgba(255, 255, 255, 0) 10.5px),
-    radial-gradient(120% 90% at 30% 0%, rgba(255, 170, 90, .22), rgba(255, 170, 90, 0) 60%),
-    radial-gradient(110% 90% at 80% 110%, rgba(255, 79, 123, .22), rgba(255, 79, 123, 0) 60%),
-    radial-gradient(circle, #252B5C 0%, #171B3A 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .16),
-    inset 0 -10px 20px -10px rgba(0, 0, 0, .6),
-    0 0 0 2px #0E1128,
-    0 10px 26px -10px rgba(0, 0, 0, .9);
+  background: #D9A441;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .9);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
+  gap: 0;
   cursor: default;
   touch-action: manipulation;
   -webkit-user-select: none;
   user-select: none;
 }
-/* Anneau de métal brossé autour de l'étiquette */
-.tempo-win::before {
-  content: "";
-  position: absolute;
-  inset: -5px;
-  border-radius: 50%;
-  padding: 3px;
-  background: conic-gradient(from 200deg, #6E7183, #EFE8D8, #8C7A5C, #F7EFDF, #707487, #D3C19E, #6E7183);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: .85;
-}
 .tempo-win::after { left: 14%; right: 14%; top: 4px; height: 40%; }
 .tempo-win > * { position: relative; z-index: 1; }
 .tempo-win .bpm-input { pointer-events: none; cursor: inherit; }
 .tempo-win.editing .bpm-input { pointer-events: auto; cursor: text; }
-.tempo-win.dragging::before { opacity: 1; filter: drop-shadow(0 0 6px rgba(86, 193, 255, .7)); }
-.tempo-win .eyebrow { font-size: 9px; }
+.tempo-win.dragging { box-shadow: 0 0 10px 2px rgba(243, 210, 122, .7); }
+.tempo-win .eyebrow, .tempo-win .unit { font-size: 9px; line-height: 1; color: #4A3208; text-shadow: none; }
 .bpm-input {
   width: 100%;
   border: 0;
@@ -2072,13 +2051,9 @@ input.metro-slider::-moz-range-thumb, #mVol::-moz-range-thumb {
 body.lite .metro .subdiv { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .metro[data-rpm="45"].running .go { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 6px rgba(12, 15, 36, .62), 0 0 0 7px rgba(255, 170, 80, .5), 0 0 26px -2px rgba(255, 150, 70, .5); }
 
-/* En marche, le petit anneau central de l'étiquette s'efface (il passerait derrière la tête du batteur) */
-.metro.running .tempo-win {
-  background:
-    radial-gradient(120% 90% at 30% 0%, rgba(255, 170, 90, .22), rgba(255, 170, 90, 0) 60%),
-    radial-gradient(110% 90% at 80% 110%, rgba(255, 79, 123, .22), rgba(255, 79, 123, 0) 60%),
-    radial-gradient(circle, #252B5C 0%, #171B3A 100%);
-}
+/* Chiffres bruns sur l'étiquette dorée (33 comme 45 tours, à l'arrêt comme en marche) */
+.metro .tempo-win .bpm-input { font-size: 33px; line-height: 1.05; background: none; color: #2E1D03; -webkit-text-fill-color: #2E1D03; caret-color: #2E1D03; filter: none; }
+.metro .tempo-win .bpm-input:focus { background: rgba(255, 244, 214, .6); }
 
 /* Second gros sillon : anneau de laiton brossé, comme le bord d'un plateau de platine, avec ses points stroboscopiques */
 .record-ring, .record-strobe { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
