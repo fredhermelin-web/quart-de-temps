@@ -2046,10 +2046,26 @@
     taRest.style.setProperty('--rest-x', restX + 'px');
     taRest.style.setProperty('--rest-y', (restY + 9) + 'px');
     const rpmEl = $('rpm');
-    if (rpmEl) rpmEl.style.top = Math.round(restY + 9 - rpmEl.offsetHeight / 2) + 'px';
+    if (rpmEl) {
+      // Le levier 33/45 suit la tête au repos, mais descend au besoin pour ne pas toucher le disque
+      const h = rpmEl.offsetHeight, R = 181 * DISC + 4, dx = Math.max(0, rx - rpmEl.offsetLeft - rpmEl.offsetWidth);
+      let top = restY + 9 - h / 2;
+      if (dx < R) top = Math.max(top, ry + Math.sqrt(R * R - dx * dx));
+      const m5 = document.querySelector('.mctl .step[data-step="-5"]').getBoundingClientRect();
+      rpmEl.style.top = Math.round(Math.min(top, m5.top - m.top - h - 6)) + 'px';
+    }
+    // Zone de touche sur la tête du bras (rangée, ou posée sur le disque)
+    [['rest', rest], ['play', play]].forEach(([k, a]) => {
+      const r = a * Math.PI / 180, x = -11, y = len + 19;
+      $('taTap').style.setProperty('--' + k + '-x', (px + x * Math.cos(r) - y * Math.sin(r)) + 'px');
+      $('taTap').style.setProperty('--' + k + '-y', (py + x * Math.sin(r) + y * Math.cos(r)) + 'px');
+    });
+    // Tempo du haut : centré à la hauteur des deux haut-parleurs
+    const mu = $('muteBtn').getBoundingClientRect(), bl = $('bpmLive');
+    bl.style.top = Math.round(mu.top + mu.height / 2 - bl.offsetParent.getBoundingClientRect().top) + 'px';
     if (!armEl.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => armEl.classList.add('ready')));
     sparkGeom.cx = rx; sparkGeom.cy = ry; sparkGeom.w = m.width; sparkGeom.h = m.height;
-    sparkGeom.r0 = L.r - L.cx + 12; sparkGeom.r1 = Math.min(m.width / 2 - 14, 156 * DISC); // reste sur le disque, à l'intérieur de l'anneau de laiton
+    sparkGeom.r0 = L.r - L.cx + 12; sparkGeom.r1 = Math.min(m.width / 2 - 14, 164 * DISC); // reste sur le disque, à l'intérieur de l'anneau de laiton
     sizeSpark();
   }
   if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(placeRecord)).observe(metroEl);
@@ -3101,6 +3117,7 @@
   mb.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !mb.readOnly) mb.blur(); });
   document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => setSub(+b.dataset.sub)));
   $('mToggle').addEventListener('click', toggleMetro);
+  $('taTap').addEventListener('click', toggleMetro);   // toucher la tête du bras : même effet que Démarrer / Arrêter
   $('mVol').addEventListener('input', (e) => { setVol(+e.target.value); volArm(); });
   /* Volume : le haut-parleur sous TAP déplie une petite réglette, qui se replie seule */
   const volBtn = $('volBtn'), volPop = $('volPop');

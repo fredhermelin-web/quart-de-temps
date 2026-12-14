@@ -153,6 +153,8 @@
     <h2 class="metro-plaque"><i aria-hidden="true"></i><svg class="pl-spiral" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 0 A8 8 0 0 1 8 -8 A16 16 0 0 1 24 8 A24 24 0 0 1 0 32 A32 32 0 0 1 -32 0 A40 40 0 0 1 8 -40 A48 48 0 0 1 56 8 A56 56 0 0 1 0 64 A64 64 0 0 1 -64 0 A72 72 0 0 1 8 -72"/></svg><span>Métronome</span><svg class="pl-spiral pl-mirror" viewBox="-80 -80 160 160" aria-hidden="true"><path d="M0 0 A8 8 0 0 1 8 -8 A16 16 0 0 1 24 8 A24 24 0 0 1 0 32 A32 32 0 0 1 -32 0 A40 40 0 0 1 8 -40 A48 48 0 0 1 56 8 A56 56 0 0 1 0 64 A64 64 0 0 1 -64 0 A72 72 0 0 1 8 -72"/></svg><i aria-hidden="true"></i></h2>
     <p class="deck-sub metro-sub">La mesure du temps</p>
     <div class="metro-head">
+      <!-- Tempo affiché pendant le jeu, entre les deux haut-parleurs -->
+      <span id="bpmLive" class="bpm-live" aria-hidden="true">121 BPM</span>
       <span class="metro-title">
         <span class="cradle-col">
           <!-- Pendule de Newton à deux billes : le choc a lieu au centre, en bas, sur chaque clic -->
@@ -234,6 +236,7 @@
       <span class="ta-base"></span>
     </div>
     <span class="ta-rest" id="taRest" aria-hidden="true"></span>
+    <span class="ta-tap" id="taTap" aria-hidden="true"></span>
 
     <div class="beats" id="beats"></div>
     <!-- 33/45 : à gauche du disque, à la hauteur de la tête du bras au repos (contrepoids visuel) -->
@@ -259,7 +262,6 @@
           <svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/></svg>
         </span>
         <span id="mToggleLbl" class="go-lbl">Démarrer</span>
-        <span id="bpmLive" class="bpm-live" aria-hidden="true">121 BPM</span>
       </button>
       <button type="button" class="step" data-step="1" aria-label="Plus 1 BPM">+1</button>
       <button type="button" class="step" data-step="5" aria-label="Plus 5 BPM">+5</button>

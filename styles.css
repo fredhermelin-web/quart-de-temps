@@ -1688,22 +1688,37 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
   position: absolute;
   left: var(--rx, 50%);
   top: var(--ry, 50%);
-  width: 640px;
-  height: 640px;
-  margin: -320px 0 0 -320px;
+  width: 672px;
+  height: 672px;
+  margin: -336px 0 0 -336px;
   z-index: -1;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle, #000 0 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
-  mask-image: radial-gradient(circle, #000 0 170px, rgba(0, 0, 0, .35) 240px, transparent 300px);
+  -webkit-mask-image: radial-gradient(circle, #000 0 178.5px, rgba(0, 0, 0, .35) 252px, transparent 315px);
+  mask-image: radial-gradient(circle, #000 0 178.5px, rgba(0, 0, 0, .35) 252px, transparent 315px);
 }
 .record-disc, .record-sheen { position: absolute; inset: 0; border-radius: 50%; }
 .record-disc {
+  /* 4 plages d'égale largeur entre le bord de l'étiquette (46 px à l'écran) et les points du grand contour.
+     --u = 1 px à l'écran, quelle que soit la réduction du disque : sillons et pauses restent nets (pas de moiré). */
+  --u: calc(1px / var(--disc, .85));
+  --r0: calc(46px / var(--disc, .85));
+  /* pause : demi-bande sombre --h et trait argenté --t, plus fins quand le disque est petit */
+  --h: max(calc(var(--u) * .7), min(calc(var(--u) * 1.5), calc((169px - var(--r0)) * .02)));
+  --t: max(calc(var(--u) * .55), min(calc(var(--u) * .8), calc((169px - var(--r0)) * .011)));
+  --b: calc((var(--h) + var(--t)) * 2);
+  --w: calc((169px - var(--r0) - var(--b) * 3) / 4);
+  --p1: calc(var(--r0) + var(--w) + var(--b) * .5);
+  --p2: calc(var(--p1) + var(--w) + var(--b));
+  --p3: calc(var(--p2) + var(--w) + var(--b));
   background:
-    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 2.6px, rgba(255, 255, 255, .15) 2.6px 3.4px),
-    radial-gradient(circle, rgba(255, 255, 255, 0) 0 118px, rgba(255, 255, 255, .14) 119px 121px, rgba(255, 255, 255, 0) 122px),
     conic-gradient(from 0deg,
-      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .15) 30deg, rgba(255, 255, 255, 0) 60deg,
-      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .11) 210deg, rgba(255, 255, 255, 0) 240deg),
+      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .12) 30deg, rgba(255, 255, 255, 0) 60deg,
+      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .09) 210deg, rgba(255, 255, 255, 0) 240deg),
+    radial-gradient(circle,
+      rgba(160, 160, 184, 0) calc(var(--p1) - var(--h) - var(--t)), rgba(160, 160, 184, .6) calc(var(--p1) - var(--h) - var(--t)) calc(var(--p1) - var(--h)), #030306 calc(var(--p1) - var(--h)) calc(var(--p1) + var(--h)), rgba(160, 160, 184, .6) calc(var(--p1) + var(--h)) calc(var(--p1) + var(--h) + var(--t)), rgba(160, 160, 184, 0) calc(var(--p1) + var(--h) + var(--t)),
+      rgba(160, 160, 184, 0) calc(var(--p2) - var(--h) - var(--t)), rgba(160, 160, 184, .6) calc(var(--p2) - var(--h) - var(--t)) calc(var(--p2) - var(--h)), #030306 calc(var(--p2) - var(--h)) calc(var(--p2) + var(--h)), rgba(160, 160, 184, .6) calc(var(--p2) + var(--h)) calc(var(--p2) + var(--h) + var(--t)), rgba(160, 160, 184, 0) calc(var(--p2) + var(--h) + var(--t)),
+      rgba(160, 160, 184, 0) calc(var(--p3) - var(--h) - var(--t)), rgba(160, 160, 184, .6) calc(var(--p3) - var(--h) - var(--t)) calc(var(--p3) - var(--h)), #030306 calc(var(--p3) - var(--h)) calc(var(--p3) + var(--h)), rgba(160, 160, 184, .6) calc(var(--p3) + var(--h)) calc(var(--p3) + var(--h) + var(--t)), rgba(160, 160, 184, 0) calc(var(--p3) + var(--h) + var(--t))),
+    repeating-radial-gradient(circle, rgba(255, 255, 255, 0) 0 calc(var(--u) * 2.4), rgba(255, 255, 255, .13) calc(var(--u) * 3.4), rgba(255, 255, 255, 0) calc(var(--u) * 4.4)),
     radial-gradient(circle, rgba(7, 7, 12, .96) 0, rgba(7, 7, 12, .9) 43%, rgba(7, 7, 12, 0) 72%);
   will-change: transform;
 }
@@ -2058,7 +2073,7 @@ body.lite .metro .subdiv { -webkit-backdrop-filter: none; backdrop-filter: none;
 /* Second gros sillon : anneau de laiton brossé, comme le bord d'un plateau de platine, avec ses points stroboscopiques */
 .record-ring, .record-strobe { position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none; }
 .record-ring {
-  width: 344px; height: 344px; margin: -172px 0 0 -172px;
+  width: 361px; height: 361px; margin: -180.5px 0 0 -180.5px;
   border: 2.5px solid transparent;
   background: conic-gradient(from 210deg, #7A5A2A, #F3D9A0, #A87A36, #FFF0C8, #8C6A32, #E8C27C, #7A5A2A) border-box;
   -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
@@ -2068,10 +2083,10 @@ body.lite .metro .subdiv { -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: 0 0 6px rgba(255, 200, 120, .12);
 }
 .record-strobe {
-  width: 330px; height: 330px; margin: -165px 0 0 -165px;
+  width: 346px; height: 346px; margin: -173px 0 0 -173px;
   background: repeating-conic-gradient(rgba(255, 228, 170, .55) 0 .7deg, rgba(255, 228, 170, 0) .7deg 3deg);
-  -webkit-mask: radial-gradient(circle, transparent 0 161px, #000 161.5px 164px, transparent 164.5px);
-  mask: radial-gradient(circle, transparent 0 161px, #000 161.5px 164px, transparent 164.5px);
+  -webkit-mask: radial-gradient(circle, transparent 0 169px, #000 169.5px 172px, transparent 172.5px);
+  mask: radial-gradient(circle, transparent 0 169px, #000 169.5px 172px, transparent 172.5px);
   opacity: .5;
 }
 
@@ -2287,7 +2302,7 @@ html.intro .mini-mark { opacity: 0; }
 .mctl .go.invite:not(.running) { animation: go-invite 2.2s ease-in-out infinite; }
 
 /* 33/45 : plus grand, plus facile à toucher ; au 45 le curseur passe au cuivre et l'ambiance se réchauffe nettement */
-.metro .rpm-float { left: 12px; width: 46px !important; height: 96px; }
+.metro .rpm-float { left: 6px; width: 40px !important; height: 90px; }
 .metro .rpm-float .rpm-opt { font-size: 16px; font-weight: 700; }
 .metro[data-rpm="45"] .rpm-float .rpm-knob { background: linear-gradient(180deg, #FFD9A8, #F08A3C 55%, #B5531C); }
 .metro[data-rpm="45"] {
@@ -3549,11 +3564,15 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 
 /* v109 : le tempo pendant le jeu s'affiche droit, juste au-dessus du bouton Arrêter (l'arc sur le disque est masqué) */
 .disc-tempo { display: none !important; }
-.mctl .go .bpm-live { position: absolute; bottom: calc(100% + 13px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 17px/1 var(--f-num); letter-spacing: .14em; color: #FFE9BA; text-shadow: 0 0 8px rgba(255, 196, 110, .45), 0 1px 3px rgba(8, 10, 30, .9); opacity: 0; transition: opacity .5s ease .3s; pointer-events: none; }
-.metro.running .mctl .go .bpm-live { opacity: 1; }
-.metro[data-rpm="45"] .mctl .go .bpm-live { color: #FFD9A8; }
+.metro-head .bpm-live { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); white-space: nowrap; font: 700 17px/1 var(--f-num); letter-spacing: .14em; color: #FFE9BA; text-shadow: 0 0 8px rgba(255, 196, 110, .45), 0 1px 3px rgba(8, 10, 30, .9); opacity: 0; transition: opacity .5s ease .3s; pointer-events: none; }
+.metro.running .metro-head .bpm-live { opacity: 1; }
+.metro[data-rpm="45"] .metro-head .bpm-live { color: #FFD9A8; }
 /* v110 : pendant un réglage (réglette, ±1 / ±5, TAP, saisie), le tempo jaune s'efface : le chiffre central suffit */
-.metro.running.peeking .mctl .go .bpm-live, .metro.running.adjusting .mctl .go .bpm-live, .metro.running.typing .mctl .go .bpm-live { opacity: 0; transition: none; }
+.metro.running.peeking .metro-head .bpm-live, .metro.running.adjusting .metro-head .bpm-live, .metro.running.typing .metro-head .bpm-live { opacity: 0; transition: none; }
+
+/* v113 : la tête du bras se touche (zone invisible de 44 px, au repos comme posée sur le disque) */
+.ta-tap { position: absolute; left: var(--rest-x, -99px); top: var(--rest-y, -99px); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 3; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.metro.running .ta-tap { left: var(--play-x, -99px); top: var(--play-y, -99px); }
 
 /* v111 : bandeau d'installation iPhone plus clair (Safari, flèche vers la barre, navigateur intégré) */
 .install-bar .ib-app, .install-bar .ib-arrow { display: none; }
