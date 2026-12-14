@@ -1698,13 +1698,13 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
 }
 .record-disc, .record-sheen { position: absolute; inset: 0; border-radius: 50%; }
 .record-disc {
-  /* 4 plages d'égale largeur entre le bord de l'étiquette (46 px à l'écran) et les points du grand contour.
+  /* 4 plages d'égale largeur entre le bord de l'étiquette (56 px à l'écran) et les points du grand contour.
      --u = 1 px à l'écran, quelle que soit la réduction du disque : sillons et pauses restent nets (pas de moiré). */
   --u: calc(1px / var(--disc, .85));
-  --r0: calc(46px / var(--disc, .85));
+  --r0: calc(56px / var(--disc, .85));
   /* pause : demi-bande sombre --h et trait argenté --t, plus fins quand le disque est petit */
-  --h: max(calc(var(--u) * .7), min(calc(var(--u) * 1.5), calc((169px - var(--r0)) * .02)));
-  --t: max(calc(var(--u) * .55), min(calc(var(--u) * .8), calc((169px - var(--r0)) * .011)));
+  --h: max(calc(var(--u) * .55), min(calc(var(--u) * 1.5), calc((169px - var(--r0)) * .02)));
+  --t: max(calc(var(--u) * .45), min(calc(var(--u) * .8), calc((169px - var(--r0)) * .011)));
   --b: calc((var(--h) + var(--t)) * 2);
   --w: calc((169px - var(--r0) - var(--b) * 3) / 4);
   --p1: calc(var(--r0) + var(--w) + var(--b) * .5);
@@ -1770,11 +1770,11 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
 }
 
 /* L'étiquette du disque : la fenêtre Tempo, petite pastille dorée.
-   Les marges de 22 px gardent le centre du disque à la même hauteur qu'avec l'ancienne fenêtre de 136 px. */
+   Les marges de 12 px gardent le centre du disque à la même hauteur qu'avec l'ancienne fenêtre de 136 px. */
 .tempo-win {
-  width: 92px;
-  height: 92px;
-  margin: 22px 0;
+  width: 112px;
+  height: 112px;
+  margin: 12px 0;
   border-radius: 50%;
   border: 1.5px solid #F3D27A;
   padding: 0 4px;
@@ -3564,7 +3564,7 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 
 /* v109 : le tempo pendant le jeu s'affiche droit, juste au-dessus du bouton Arrêter (l'arc sur le disque est masqué) */
 .disc-tempo { display: none !important; }
-.metro-head .bpm-live { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); white-space: nowrap; font: 700 17px/1 var(--f-num); letter-spacing: .14em; color: #FFE9BA; text-shadow: 0 0 8px rgba(255, 196, 110, .45), 0 1px 3px rgba(8, 10, 30, .9); opacity: 0; transition: opacity .5s ease .3s; pointer-events: none; }
+.metro-head .bpm-live { position: absolute; left: 50%; top: 80%; transform: translate(-50%, -50%); white-space: nowrap; font: 700 23px/1 var(--f-num); letter-spacing: .14em; color: #FFE9BA; text-shadow: 0 0 8px rgba(255, 196, 110, .45), 0 1px 3px rgba(8, 10, 30, .9); opacity: 0; transition: opacity .5s ease .3s; pointer-events: none; }
 .metro.running .metro-head .bpm-live { opacity: 1; }
 .metro[data-rpm="45"] .metro-head .bpm-live { color: #FFD9A8; }
 /* v110 : pendant un réglage (réglette, ±1 / ±5, TAP, saisie), le tempo jaune s'efface : le chiffre central suffit */
@@ -3573,6 +3573,9 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 /* v113 : la tête du bras se touche (zone invisible de 44 px, au repos comme posée sur le disque) */
 .ta-tap { position: absolute; left: var(--rest-x, -99px); top: var(--rest-y, -99px); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 3; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
 .metro.running .ta-tap { left: var(--play-x, -99px); top: var(--play-y, -99px); }
+/* v114 : pendant le jeu, le support du bras (vide) se touche aussi pour arrêter ; il passe sous la zone de la tête */
+.ta-rest-tap { display: none; position: absolute; left: var(--rest-x, -99px); top: var(--rest-y, -99px); width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 2; touch-action: none; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; }
+.metro.running .ta-rest-tap { display: block; }
 
 /* v111 : bandeau d'installation iPhone plus clair (Safari, flèche vers la barre, navigateur intégré) */
 .install-bar .ib-app, .install-bar .ib-arrow { display: none; }

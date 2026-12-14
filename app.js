@@ -2024,7 +2024,7 @@
     const R = rel(row), P1 = rel(p1), P5 = rel(p5), L = rel(lab);
     // Pivot en haut à droite, juste sous la rangée des temps ; tête posée sur les sillons à droite de l'étiquette
     let px = m.width - 24, py = R.b + 18;
-    const hx = L.r + 20, hy = (L.t + L.b) / 2 + 8;
+    const hx = L.cx + 66, hy = (L.t + L.b) / 2 + 8;   // fixe la longueur du bras et son repos
     const tx = hx - px, ty = hy - py;
     // La tête est à (-10, len + 12) du pivot dans le dessin du bras
     const len = Math.max(60, Math.sqrt(Math.max(0, tx * tx + ty * ty - 100)) - 12);
@@ -2032,7 +2032,12 @@
     taHead.setAttribute('transform', 'translate(-10 ' + (len + 17) + ') rotate(30)');
     taSvg.setAttribute('viewBox', '-22 -38 44 ' + (len + 70));
     taSvg.setAttribute('height', String(len + 70));
-    const play = deg(Math.atan2(ty, tx) - Math.atan2(len + 12, -10));
+    // En lecture, le diamant se pose au milieu de la 1re plage (la plus extérieure) : mêmes pauses que .record-disc (styles.css)
+    const r0 = (L.r - L.cx) / DISC, hw = Math.max(.55 / DISC, Math.min(1.5 / DISC, (169 - r0) * .02)), lw = Math.max(.45 / DISC, Math.min(.8 / DISC, (169 - r0) * .011));
+    const track = (169 - (169 - r0 - (hw + lw) * 6) / 8) * DISC;
+    const dLed = Math.hypot(12, len + 20.5), dC = Math.hypot(rx - px, ry - py);
+    const open = Math.acos(clamp((dC * dC + dLed * dLed - track * track) / (2 * dC * dLed), -1, 1));
+    const play = deg(Math.atan2(ry - py, rx - px) - open - Math.atan2(len + 20.5, -12));
     // Repos : bras rangé le long du bord droit, au-dessus de la rangée de commandes
     const aimX = m.width - 22, aimY = py + len;
     const rest = deg(Math.atan2(aimY - py, aimX - px) - Math.atan2(len + 12, -10));
@@ -2045,6 +2050,8 @@
     armEl.style.setProperty('--rest', rest + 'deg');
     taRest.style.setProperty('--rest-x', restX + 'px');
     taRest.style.setProperty('--rest-y', (restY + 9) + 'px');
+    $('taRestTap').style.setProperty('--rest-x', restX + 'px');
+    $('taRestTap').style.setProperty('--rest-y', (restY + 9) + 'px');
     const rpmEl = $('rpm');
     if (rpmEl) {
       // Le levier 33/45 suit la tête au repos, mais descend au besoin pour ne pas toucher le disque
@@ -2060,9 +2067,10 @@
       $('taTap').style.setProperty('--' + k + '-x', (px + x * Math.cos(r) - y * Math.sin(r)) + 'px');
       $('taTap').style.setProperty('--' + k + '-y', (py + x * Math.sin(r) + y * Math.cos(r)) + 'px');
     });
-    // Tempo du haut : centré à la hauteur des deux haut-parleurs
-    const mu = $('muteBtn').getBoundingClientRect(), bl = $('bpmLive');
-    bl.style.top = Math.round(mu.top + mu.height / 2 - bl.offsetParent.getBoundingClientRect().top) + 'px';
+    // Tempo du haut : centré entre les deux haut-parleurs
+    // et à égale distance du bas du « 4/4 » et du haut des voyants
+    const bl = $('bpmLive'), lamp = $('beats').querySelector('.lamp');
+    if (lamp) bl.style.top = (($('meterBtn').getBoundingClientRect().bottom + lamp.getBoundingClientRect().top) / 2 - bl.offsetParent.getBoundingClientRect().top) + 'px';
     if (!armEl.classList.contains('ready')) requestAnimationFrame(() => requestAnimationFrame(() => armEl.classList.add('ready')));
     sparkGeom.cx = rx; sparkGeom.cy = ry; sparkGeom.w = m.width; sparkGeom.h = m.height;
     sparkGeom.r0 = L.r - L.cx + 12; sparkGeom.r1 = Math.min(m.width / 2 - 14, 164 * DISC); // reste sur le disque, à l'intérieur de l'anneau de laiton
@@ -3117,6 +3125,7 @@
   mb.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !mb.readOnly) mb.blur(); });
   document.querySelectorAll('.sub').forEach((b) => b.addEventListener('click', () => setSub(+b.dataset.sub)));
   $('mToggle').addEventListener('click', toggleMetro);
+  $('taRestTap').addEventListener('click', toggleMetro);   // support du bras, pendant le jeu : arrêt
   $('taTap').addEventListener('click', toggleMetro);   // toucher la tête du bras : même effet que Démarrer / Arrêter
   $('mVol').addEventListener('input', (e) => { setVol(+e.target.value); volArm(); });
   /* Volume : le haut-parleur sous TAP déplie une petite réglette, qui se replie seule */
