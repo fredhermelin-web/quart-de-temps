@@ -1712,8 +1712,8 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
   --p3: calc(var(--p2) + var(--w) + var(--b));
   background:
     conic-gradient(from 0deg,
-      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .12) 30deg, rgba(255, 255, 255, 0) 60deg,
-      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .09) 210deg, rgba(255, 255, 255, 0) 240deg),
+      rgba(255, 255, 255, 0) 0deg, rgba(255, 255, 255, .08) 30deg, rgba(255, 255, 255, 0) 60deg,
+      rgba(255, 255, 255, 0) 180deg, rgba(255, 255, 255, .06) 210deg, rgba(255, 255, 255, 0) 240deg),
     radial-gradient(circle,
       rgba(160, 160, 184, 0) calc(var(--p1) - var(--h) - var(--t)), rgba(160, 160, 184, .6) calc(var(--p1) - var(--h) - var(--t)) calc(var(--p1) - var(--h)), #030306 calc(var(--p1) - var(--h)) calc(var(--p1) + var(--h)), rgba(160, 160, 184, .6) calc(var(--p1) + var(--h)) calc(var(--p1) + var(--h) + var(--t)), rgba(160, 160, 184, 0) calc(var(--p1) + var(--h) + var(--t)),
       rgba(160, 160, 184, 0) calc(var(--p2) - var(--h) - var(--t)), rgba(160, 160, 184, .6) calc(var(--p2) - var(--h) - var(--t)) calc(var(--p2) - var(--h)), #030306 calc(var(--p2) - var(--h)) calc(var(--p2) + var(--h)), rgba(160, 160, 184, .6) calc(var(--p2) + var(--h)) calc(var(--p2) + var(--h) + var(--t)), rgba(160, 160, 184, 0) calc(var(--p2) + var(--h) + var(--t)),
@@ -1776,11 +1776,11 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
   height: 112px;
   margin: 12px 0;
   border-radius: 50%;
-  border: 1.5px solid #F3D27A;
+  border: 2px solid #D9A441;
   padding: 0 4px;
   justify-content: center;
-  background: #D9A441;
-  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .9);
+  background: radial-gradient(circle at 35% 28%, #8A2C3A, #5A1624 75%);
+  box-shadow: inset 0 0 0 5px rgba(217, 164, 65, .14), 0 6px 18px -8px rgba(0, 0, 0, .9);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1795,7 +1795,7 @@ body.lite .wave-empty .deco i { animation-duration: 3.2s; }
 .tempo-win .bpm-input { pointer-events: none; cursor: inherit; }
 .tempo-win.editing .bpm-input { pointer-events: auto; cursor: text; }
 .tempo-win.dragging { box-shadow: 0 0 10px 2px rgba(243, 210, 122, .7); }
-.tempo-win .eyebrow, .tempo-win .unit { font-size: 9px; line-height: 1; color: #4A3208; text-shadow: none; }
+.tempo-win .eyebrow, .tempo-win .unit { font-size: 9px; line-height: 1; color: #E3C27A; text-shadow: none; }
 .bpm-input {
   width: 100%;
   border: 0;
@@ -2067,7 +2067,7 @@ body.lite .metro .subdiv { -webkit-backdrop-filter: none; backdrop-filter: none;
 .metro[data-rpm="45"].running .go { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 0 0 6px rgba(12, 15, 36, .62), 0 0 0 7px rgba(255, 170, 80, .5), 0 0 26px -2px rgba(255, 150, 70, .5); }
 
 /* Chiffres bruns sur l'étiquette dorée (33 comme 45 tours, à l'arrêt comme en marche) */
-.metro .tempo-win .bpm-input { font-size: 33px; line-height: 1.05; background: none; color: #2E1D03; -webkit-text-fill-color: #2E1D03; caret-color: #2E1D03; filter: none; }
+.metro .tempo-win .bpm-input { font-size: 33px; line-height: 1.05; background: none; color: #F6DFA0; -webkit-text-fill-color: #F6DFA0; caret-color: #F6DFA0; filter: none; }
 .metro .tempo-win .bpm-input:focus { background: rgba(255, 244, 214, .6); }
 
 /* Second gros sillon : anneau de laiton brossé, comme le bord d'un plateau de platine, avec ses points stroboscopiques */
@@ -3586,3 +3586,67 @@ body:not([data-view="hub"]) .install-undo { visibility: hidden; pointer-events: 
 .install-bar[data-os="ios-app"] .ib-ios:not(.ib-ios-app), .install-bar[data-os="ios-app"] .ib-hint { display: none; }
 .ib-app-t { margin: 8px 0 0; font: 600 14px/1.35 var(--f-ui); color: #FFE3B0; }
 @media (prefers-reduced-motion: reduce) { .install-bar[data-os="ios"] .ib-arrow { animation: none; } }
+
+/* v115 (aperçu) : en-tête compacté, plus d'air autour du disque */
+.deck-sub.metro-sub { margin: -4px 0 -10px; }
+.metro-head { margin-bottom: -8px; }
+.metro .beats { --lamp: 31px; }
+.metro .rpm-float { left: 22px; }
+.tempo-win .eyebrow, .tempo-win .unit { font-size: 10.5px; }
+.metro .mslider-row { margin-top: 28px; }
+.mctl .go .go-lbl { top: calc(100% + 10px); }
+
+/* v115 (aperçu) : le levier 33/45 disparaît, remplacé par une petite lampe en haut à droite */
+.metro .rpm-float { display: none !important; }
+.amb-btn { position: absolute; z-index: 5; top: 22px; right: 22px; width: 44px; height: 44px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  background: rgba(12, 16, 40, .55); border: 1px solid rgba(217, 178, 106, .35); color: rgba(227, 194, 127, .75); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: color .4s ease, box-shadow .4s ease, background .4s ease, border-color .4s ease; }
+.amb-btn svg { width: 30px; height: 30px; overflow: visible; stroke-linecap: round; stroke-linejoin: round; }
+.amb-btn .tb-halo { fill: #ff9a3c; opacity: 0; transition: opacity .4s ease; }
+.amb-btn .tb-glass { fill: #1b1d3a; stroke: #c9a860; stroke-width: 1.2; transition: fill .4s ease, stroke .4s ease; }
+.amb-btn .tb-glow { fill: #ffe7a8; opacity: 0; transition: opacity .4s ease; }
+.amb-btn .tb-fil { fill: none; stroke: #8a7a58; stroke-width: 1; transition: stroke .4s ease; }
+.amb-btn .tb-base { fill: #c9a860; stroke: #c9a860; stroke-width: .6; transition: fill .4s ease, stroke .4s ease; }
+.amb-btn .tb-pins { fill: none; stroke: #c9a860; stroke-width: 1.2; transition: stroke .4s ease; }
+.amb-btn .tb-refl { fill: none; stroke: #fff; stroke-width: .9; opacity: .4; }
+.metro[data-rpm="45"] .amb-btn .tb-halo { opacity: .28; }
+.metro[data-rpm="45"] .amb-btn .tb-glass { fill: rgba(255, 154, 60, .45); stroke: #ffd58a; }
+.metro[data-rpm="45"] .amb-btn .tb-glow { opacity: .6; }
+.metro[data-rpm="45"] .amb-btn .tb-fil { stroke: #fff6d8; stroke-width: 1.1; }
+.metro[data-rpm="45"] .amb-btn .tb-base, .metro[data-rpm="45"] .amb-btn .tb-pins { fill: #ffd58a; stroke: #ffd58a; }
+.metro[data-rpm="45"] .amb-btn .tb-pins { fill: none; }
+.metro[data-rpm="45"] .amb-btn .tb-refl { opacity: .6; }
+.metro[data-rpm="45"] .amb-btn { color: #FFD58A; border-color: rgba(255, 190, 110, .75); background: rgba(80, 40, 10, .5);
+  box-shadow: 0 0 14px 2px rgba(255, 170, 80, .45), inset 0 0 8px rgba(255, 190, 110, .35); }
+/* Le petit losange du repère passe sous la barre, loin du texte « DÉMARRER / ARRÊTER » */
+.mslider-mark::before { top: auto; bottom: -7px; }
+
+/* Les sillons s'arrêtent à l'anneau doré (plus de « disque sous le disque ») */
+.record-disc { -webkit-mask-image: radial-gradient(circle, #000 0 166px, transparent 171px); mask-image: radial-gradient(circle, #000 0 166px, transparent 171px); }
+
+/* Plus de reflet fixe : la lumière vient de derrière le disque (halo chaud) */
+.record-sheen, .metro[data-rpm="45"] .record-sheen { background: none; }
+.record::before { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0) 0 173px, rgba(255, 150, 70, .30) 177px, rgba(255, 150, 70, .12) 205px, rgba(255, 150, 70, 0) 245px); }
+
+/* Ampli : le métronome reste bleuté à l'arrêt ; au Démarrer la chaleur monte en 1 s (calée sur le disque), s'éteint en 1,6 s */
+.metro[data-rpm="45"] {
+  background-image: radial-gradient(130% 52% at 50% 106%, rgba(255, 220, 160, 0.5) 0%, rgba(255, 150, 70, 0.4) 30%, rgba(255, 112, 60, 0.18) 58%, rgba(255, 112, 60, 0) 82%), radial-gradient(75% 30% at 0% 42%, rgba(255, 160, 80, 0.2), rgba(255, 160, 80, 0) 62%), radial-gradient(110% 45% at 100% 0%, rgba(86, 193, 255, 0.16), rgba(86, 193, 255, 0) 60%), radial-gradient(90% 45% at 0% 100%, rgba(255, 130, 70, 0.24), rgba(255, 130, 70, 0) 62%), radial-gradient(70% 35% at 100% 100%, rgba(255, 94, 126, 0.14), rgba(255, 94, 126, 0) 60%), linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.016));
+  background-color: rgba(27, 32, 66, 0.82);
+}
+.metro-warm { position: absolute; inset: 0; z-index: -2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity 1.6s ease;
+  background-image: radial-gradient(135% 58% at 50% 106%, rgba(255, 246, 228, 0.92) 0%, rgba(255, 200, 115, 0.62) 32%, rgba(255, 140, 60, 0.3) 60%, rgba(255, 122, 58, 0) 82%), radial-gradient(110% 45% at 100% 0%, rgba(255, 205, 130, 0.26), rgba(255, 205, 130, 0) 60%), radial-gradient(90% 45% at 0% 100%, rgba(255, 122, 58, 0.38), rgba(255, 122, 58, 0) 62%), linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.016));
+  background-color: rgba(58, 30, 46, 0.88); }
+.metro.running .metro-warm { opacity: 1; transition-duration: 1s; }
+.amb-btn { pointer-events: none; transition: color 1.6s ease, border-color 1.6s ease, background-color 1.6s ease, box-shadow 1.6s ease; }
+.amb-btn .tb-halo, .amb-btn .tb-glow, .amb-btn .tb-refl { transition-duration: 1.6s; }
+.amb-btn .tb-glass, .amb-btn .tb-fil, .amb-btn .tb-base, .amb-btn .tb-pins { transition-duration: 1.6s; }
+.metro.running .amb-btn, .metro.running .amb-btn * { transition-duration: 1s; }
+/* La lampe suit « en route / à l'arrêt » directement (pas le réglage d'ambiance) */
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-halo, .metro[data-rpm="45"]:not(.running) .amb-btn .tb-glow { opacity: 0; }
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-refl { opacity: .4; }
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-glass { fill: #1b1d3a; stroke: #c9a860; }
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-fil { stroke: #8a7a58; stroke-width: 1; }
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-base { fill: #c9a860; stroke: #c9a860; }
+.metro[data-rpm="45"]:not(.running) .amb-btn .tb-pins { fill: none; stroke: #c9a860; }
+.metro[data-rpm="45"]:not(.running) .amb-btn { color: rgba(227, 194, 127, .75); border-color: rgba(217, 178, 106, .35); background: rgba(12, 16, 40, .55); box-shadow: none; }

@@ -1309,7 +1309,7 @@
     vol: clamp(+store.get('vol', 80), 0, 100),
     n: 4,
     d: 4,
-    rpm: +store.get('rpm', 33) === 45 ? 45 : 33,
+    rpm: 33,
     // Nouvel ordre (Cloche en premier) : une fois pour tous, on repart sur la Cloche
     sound: (store.get('soundOrder', 0) >= 2 && SOUNDS.indexOf(store.get('sound', 'cowbell')) >= 0) ? store.get('sound', 'cowbell') : (store.get('sound', '') === 'conga' ? 'stick' : 'cowbell'),
     muted: false, // temporaire : jamais gardé en mémoire
@@ -1985,7 +1985,7 @@
     const gapTop = (cyAbs - RING) - bx.bottom, gapBot = gb.top - (cyAbs + RING);
     const cs = getComputedStyle(metroEl);
     const curTop = parseFloat(cs.getPropertyValue('--beats-gap')) || 6, curRow = parseFloat(cs.getPropertyValue('--row-gap')) || 84;
-    const wantTop = Math.max(6, Math.round(curTop + (12 - gapTop))), wantRow = Math.max(24, Math.round(curRow + (22 - gapBot)));
+    const wantTop = Math.max(6, Math.round(curTop + (22 - gapTop))), wantRow = Math.max(24, Math.round(curRow + (30 - gapBot)));
     if (Math.abs(wantTop - curTop) > 1 || Math.abs(wantRow - curRow) > 1) {
       metroEl.style.setProperty('--beats-gap', wantTop + 'px');
       metroEl.style.setProperty('--row-gap', wantRow + 'px');
@@ -2109,14 +2109,13 @@
     recordRaf = requestAnimationFrame(step);
   }
   /* 33 / 45 tours : vitesse du disque et ambiance lumineuse (jamais le son ni le tempo) */
-  function rpmDuration() { return metro.rpm === 45 ? 4000 : 5400; }
+  function rpmDuration() { return 5400; }   // le disque tourne toujours à la même vitesse
   function setRpm(r, announce) {
     metro.rpm = r === 45 ? 45 : 33;
     metroEl.dataset.rpm = String(metro.rpm);
     document.querySelectorAll('.rpm-opt').forEach((b) => b.setAttribute('aria-checked', String(+b.dataset.rpm === metro.rpm)));
     if (recordAnim && recordAnim.effect && recordAnim.effect.updateTiming) recordAnim.effect.updateTiming({ duration: rpmDuration() });
-    store.set('rpm', metro.rpm);
-    if (announce) toast(metro.rpm === 45 ? '45 tours · ambiance lampe d\u2019ampli' : '33 tours · ambiance couchant', 1600);
+    const ab = $('ambBtn'); if (ab) ab.setAttribute('aria-pressed', String(metro.rpm === 45));
   }
   /* Choix du son : un toucher le sélectionne et le fait entendre */
   function setSound(s, preview) {
@@ -2141,9 +2140,14 @@
     document.body.classList.toggle('spinning', metro.running || (!audio.paused && !audio.ended));
   }
 
+  let ampTimer = 0;
   function renderMetroToggle() {
     spinRecord(metro.running);
     updateSpinning();
+    /* L'ampli s'allume au Démarrer (fondu 1 s, calé sur le disque) et s'éteint à l'Arrêter (1,6 s, comme le disque qui ralentit) */
+    clearTimeout(ampTimer);
+    if (metro.running) setRpm(45, false);
+    else ampTimer = setTimeout(() => { if (!metro.running) setRpm(33, false); }, 1700);
     const b = $('mToggle');
     b.classList.toggle('running', metro.running);
     $('metro').classList.toggle('running', metro.running);
